@@ -14,8 +14,20 @@ export class User {
   @Column({ unique: true })
   email: string;
 
-  @Column()
+  @Column({ nullable: true })
   password: string;
+
+  @Column({ default: false })
+  verified: boolean;
+
+  @Column({ nullable: true })
+  googleId: string;
+
+  @Column({ nullable: true })
+  verificationToken: string;
+
+  @Column({ nullable: true })
+  verificationTokenExpiry: Date;
 
   @CreateDateColumn()
   createdAt: Date;
@@ -23,4 +35,3 @@ export class User {
   @UpdateDateColumn()
   updatedAt: Date;
 }
-

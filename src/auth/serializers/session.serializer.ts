@@ -21,8 +21,7 @@ export class SessionSerializer extends PassportSerializer {
       const user = await this.usersService.findById(userId);
       done(null, user);
     } catch (err) {
-      done(err);
+      done(err as Error, null);
     }
   }
 }
-
