@@ -16,9 +16,7 @@ async function bootstrap() {
     },
   });
 
-  redisClient.on('error', (err) =>
-    console.error('Redis Client Error', err),
-  );
+  redisClient.on('error', (err) => console.error('Redis Client Error', err));
 
   await redisClient.connect();
 
@@ -54,4 +52,5 @@ async function bootstrap() {
 
   await app.listen(process.env.PORT ?? 3000);
 }
-bootstrap();
+
+void bootstrap();

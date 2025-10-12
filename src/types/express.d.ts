@@ -5,4 +5,3 @@ declare global {
     interface User extends User {}
   }
 }
-

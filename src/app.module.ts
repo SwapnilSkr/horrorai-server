@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { EmailModule } from './email/email.module';
 import { User } from './users/entities/user.entity';
+import { CompostingModule } from './composting/composting.module';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { User } from './users/entities/user.entity';
     AuthModule,
     UsersModule,
     EmailModule,
+    CompostingModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -2,7 +2,10 @@ import { User } from '../../users/entities/user.entity';
 
 export interface AuthResponse {
   message: string;
-  user: Omit<User, 'password' | 'verificationToken' | 'verificationTokenExpiry'>;
+  user: Omit<
+    User,
+    'password' | 'verificationToken' | 'verificationTokenExpiry'
+  >;
 }
 
 export interface LoginResponse {

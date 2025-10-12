@@ -9,7 +9,11 @@ import { GoogleStrategy } from './strategies/google.strategy';
 import { SessionSerializer } from './serializers/session.serializer';
 
 @Module({
-  imports: [UsersModule, EmailModule, PassportModule.register({ session: true })],
+  imports: [
+    UsersModule,
+    EmailModule,
+    PassportModule.register({ session: true }),
+  ],
   controllers: [AuthController],
   providers: [AuthService, LocalStrategy, GoogleStrategy, SessionSerializer],
 })
