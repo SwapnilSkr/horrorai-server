@@ -5,5 +5,6 @@ import { CompostingController } from './composting.controller';
 @Module({
   providers: [CompostingService],
   controllers: [CompostingController],
+  exports: [CompostingService],
 })
 export class CompostingModule {}

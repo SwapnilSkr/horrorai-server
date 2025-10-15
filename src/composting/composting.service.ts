@@ -2,7 +2,6 @@ import { Injectable, Logger } from '@nestjs/common';
 import * as path from 'path';
 import * as fs from 'fs/promises';
 import { createCanvas, loadImage } from 'canvas';
-import type { CanvasRenderingContext2D, Image } from 'canvas';
 import { spawn } from 'child_process';
 import {
   SceneConfig,
@@ -160,12 +159,11 @@ export class CompostingService {
     frameCount: number,
     resolution: { width: number; height: number },
   ): Promise<void> {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call
-    const image = (await loadImage(imagePath)) as Image;
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call
+    const image = await loadImage(imagePath);
+
     const canvas = createCanvas(resolution.width, resolution.height);
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-    const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
+
+    const ctx = canvas.getContext('2d');
 
     const startScale = 1.0;
     const endScale = 1.3;
@@ -181,21 +179,19 @@ export class CompostingService {
       const x = startX - (scaledWidth - resolution.width) / 2;
       const y = startY - (scaledHeight - resolution.height) / 2;
 
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
       ctx.fillStyle = '#000000';
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+
       ctx.fillRect(0, 0, resolution.width, resolution.height);
 
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
       ctx.drawImage(image, x, y, scaledWidth, scaledHeight);
 
       const framePath = path.join(
         outputDir,
         `frame_${String(i).padStart(4, '0')}.png`,
       );
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+
       const buffer = canvas.toBuffer('image/png');
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+
       await fs.writeFile(framePath, buffer);
     }
   }
